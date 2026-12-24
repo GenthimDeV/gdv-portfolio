@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import Img from './Img.astro';
 import Bar from './Bar.astro';
 import Switch from './Switch.astro';
 import { projects } from '../data/projects';
@@ -8,8 +8,8 @@ import { texts, type Locale } from '../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = texts[lang];
-const sizes = '(max-width: 820px) 112vw, min(62vw, 100svh)';
-const common = { formats: ['avif' as const], fallbackFormat: 'webp' as const, widths: [560, 900, 1300, 1700], sizes, alt: '' };
+// En el móvil se pide algo menos de lo que ocupa: a tres píxeles por punto no se nota, y llega antes.
+const common = { widths: [480, 760, 1000, 1400], sizes: '(max-width: 820px) 78vw, min(56vw, 92svh)', alt: '' };
 // Zona que se puede tocar de cada letra, en % de la escena: izquierda, ancho y arriba.
 const zones = [[4, 37.5, 33], [42, 23.5, 18], [66, 27, 2]];
 ---
@@ -17,11 +17,12 @@ const zones = [[4, 37.5, 33], [42, 23.5, 18], [66, 27, 2]];
   {projects.map((p) => <div class="tint" data-tint style={`background:${p.colors.ground}`} aria-hidden="true"></div>)}
   <Bar lang={lang} />
   <div class="scene" data-letters aria-hidden="true">
-    {projects.map((p) => <Picture {...common} src={p.letter} quality={64} loading="eager" fetchpriority="high" />)}
+    {projects.map((p) => <Img {...common} src={p.letter} eager first />)}
   </div>
   <div class="mesh" aria-hidden="true">
-    <div class="scene" data-letters>
-      {projects.map((p) => <Picture {...common} src={p.mesh} quality={50} loading="lazy" />)}
+    <div class="scene" data-letters data-mesh>
+      {/* La malla no se ve hasta tocar «Por dentro»: se pide cuando ya ha llegado todo lo demás. */}
+      <template>{projects.map((p) => <Img {...common} src={p.mesh} quality={42} blur={false} eager />)}</template>
     </div>
   </div>
   <div class="edge" aria-hidden="true"></div>
@@ -116,6 +117,17 @@ const zones = [[4, 37.5, 33], [42, 23.5, 18], [66, 27, 2]];
   const hint = hero.querySelector<HTMLElement>('[data-hint]')!;
   const bar = hero.querySelector('.bar')!;
   let active = -1;
+
+  const mesh = hero.querySelector<HTMLElement>('[data-mesh]')!;
+  const loadMesh = () => {
+    const pending = mesh.querySelector('template');
+    if (!pending) return;
+    pending.replaceWith(pending.content);
+    if (active >= 0) show(active);
+  };
+  if (document.readyState === 'complete') setTimeout(loadMesh, 1200);
+  else addEventListener('load', () => setTimeout(loadMesh, 1200), { once: true });
+  document.querySelectorAll('[data-set-view="in"]').forEach((b) => b.addEventListener('click', loadMesh));
 
   const show = (n: number) => {
     active = n;

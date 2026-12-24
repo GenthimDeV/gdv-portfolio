@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import Img from './Img.astro';
 import Base from '../layouts/Base.astro';
 import Bar from './Bar.astro';
 import Contact from './Contact.astro';
@@ -28,7 +28,7 @@ const next = projects[(projects.indexOf(p) + 1) % projects.length];
         </div>
         {own.demo && <p class="demo">{own.demo}</p>}
       </div>
-      <Picture src={p.alone} alt="" formats={['avif']} fallbackFormat="webp" widths={[300, 460, 640]} sizes="(max-width: 820px) 60vw, 34vw" quality={64} class="letter" loading="eager" fetchpriority="high" />
+      <Img src={p.alone} alt="" widths={[300, 460, 640]} sizes="(max-width: 820px) 60vw, 34vw" class="letter" eager first />
     </div>
   </header>
   <main id="main" style={`--project:${p.colors.ground}`}>
@@ -57,7 +57,7 @@ const next = projects[(projects.indexOf(p) + 1) % projects.length];
     </section>
     <a class="next" href={casePath(lang, next.slug)} style={`background:${next.colors.ground};color:${next.colors.ink}`}>
       <span class="wrap"><span>{t.case.next}</span><b class="display">{next.name}</b></span>
-      <Picture src={next.alone} alt="" formats={['avif']} fallbackFormat="webp" widths={[200, 360]} sizes="260px" quality={60} class="peek" />
+      <Img src={next.alone} alt="" widths={[200, 360]} sizes="260px" class="peek" />
     </a>
   </main>
   <Contact lang={lang} />
