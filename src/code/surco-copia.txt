@@ -1,0 +1,8 @@
+await tx.execute(sql`select o.id from ofertas o
+  where o.id in (select oferta_id from bolsa)
+  order by o.id for update`);
+const l = await lineasDe(tx);
+const falta = l.find((x) => x.stock < x.cantidad);
+if (falta) throw new Aviso(falta.stock === 0
+  ? `Alguien se ha llevado la última copia de «${falta.titulo}».`
+  : `De «${falta.titulo}» ya solo quedan ${falta.stock}.`);

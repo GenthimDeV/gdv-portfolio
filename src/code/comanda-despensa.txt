@@ -1,0 +1,5 @@
+despensa = {i.pk: i for i in Ingrediente.objects
+            .select_for_update()
+            .filter(pk__in=gasto).order_by("pk")}
+faltan = [despensa[k] for k, n in gasto.items()
+          if despensa[k].raciones < n]

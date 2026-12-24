@@ -1,0 +1,8 @@
+const mismo = previos.find((x) => x.clave === d.clave),
+  duda = previos.find((x) => x.estado === "en_duda");
+if (mismo?.estado === "rechazado") return "rechazado";
+const abierto = mismo ?? duda;
+if (abierto) {
+  await tx.update(pagos).set({ estado: "aceptado" })
+    .where(eq(pagos.id, abierto.id));
+}

@@ -1,0 +1,5 @@
+export const cupsLeft = (day: number) => {
+  const { from, to } = phases[2];
+  return Math.max(1, Math.round(
+    CUPS * (1 - (day - from) / (to - from + 1))));
+};

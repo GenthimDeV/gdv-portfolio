@@ -1,0 +1,4 @@
+export const reservar = (yo: string, d: {
+  clave: string; direccion: Direccion;
+  cupon?: string | null; totalVisto: number;
+}, base?: Bd) => como(yo, async (tx) => {

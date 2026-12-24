@@ -1,0 +1,11 @@
+# Dos reservas de la misma mesa no pueden solaparse.
+# Lo comprueba PostgreSQL al guardar.
+ExclusionConstraint(
+    name="reservas_sin_solaparse",
+    expressions=[
+        ("mesa", RangeOperators.EQUAL),
+        (Rango("desde", "hasta", RangeBoundary()),
+         RangeOperators.OVERLAPS),
+    ],
+    condition=Q(estado="pendiente"),
+)

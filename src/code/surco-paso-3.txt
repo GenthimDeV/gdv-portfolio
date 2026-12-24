@@ -1,0 +1,3 @@
+if (c.total !== d.totalVisto) throw new Aviso(
+  "Ha cambiado algún precio desde que abriste la cesta. " +
+  "Revísalo antes de seguir.");

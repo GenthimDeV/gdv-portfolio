@@ -1,0 +1,6 @@
+for (const g of c.grupos) {
+  const [e] = await tx.insert(envios).values({
+    pedidoId: p!.id, tiendaId: g.tiendaId, coste: g.envio,
+    llegaDesde: dia(g.tienda.diasMin),
+    llegaHasta: dia(g.tienda.diasMax),
+  }).returning({ id: envios.id });

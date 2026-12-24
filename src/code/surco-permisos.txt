@@ -1,0 +1,5 @@
+CREATE POLICY lo_mio ON bolsa TO surco_app
+  USING (usuario_id = (SELECT usuario_actual()));
+
+CREATE POLICY mover ON envios FOR UPDATE TO surco_app
+  USING (trabaja_en(tienda_id) AND ve_pedido(pedido_id));

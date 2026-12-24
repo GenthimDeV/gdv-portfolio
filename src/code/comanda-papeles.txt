@@ -1,0 +1,11 @@
+def solo(permiso):
+    """Cierra una vista a quien no tenga el permiso."""
+    def decora(vista):
+        @wraps(vista)
+        def envuelta(request, *a, **k):
+            if permiso not in request.papel["puede"]:
+                return render(request, "sala/no.html",
+                              {"seccion": ""}, status=403)
+            return vista(request, *a, **k)
+        return envuelta
+    return decora

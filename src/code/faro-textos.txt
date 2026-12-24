@@ -1,0 +1,5 @@
+// El inglés se tipa con esta forma:
+// si falta una clave, el proyecto no compila.
+export type Dictionary = typeof es;
+
+export const en: Dictionary = {

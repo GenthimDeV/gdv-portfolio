@@ -1,0 +1,3 @@
+await tx.execute(sql`select o.id from ofertas o
+  where o.id in (select oferta_id from bolsa)
+  order by o.id for update`);
