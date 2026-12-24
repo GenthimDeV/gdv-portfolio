@@ -1,0 +1,23 @@
+---
+import { texts, type Locale } from '../i18n';
+interface Props { lang: Locale }
+const t = texts[Astro.props.lang].view;
+---
+<div class="switch" role="group" aria-label={t.label}>
+  <button type="button" data-set-view="out" aria-pressed="true">{t.out}</button>
+  <button type="button" data-set-view="in" aria-pressed="false">{t.in}</button>
+</div>
+<script>
+  // Un solo interruptor para toda la página: todas las copias cambian a la vez.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-set-view]')];
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const before = b.getBoundingClientRect().top;
+      const view = b.dataset.setView!;
+      document.documentElement.dataset.view = view;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.setView === view)));
+      // Las secciones cambian de alto: el botón se queda debajo del dedo.
+      scrollBy({ top: b.getBoundingClientRect().top - before, behavior: 'instant' });
+    }),
+  );
+</script>

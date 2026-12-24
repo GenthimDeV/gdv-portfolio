@@ -1,0 +1,38 @@
+---
+import { chat, site } from '../data/site';
+import { texts, type Locale } from '../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = texts[lang].contact;
+---
+<footer class="contact" id="hola">
+  <div class="wrap">
+    <h2>{t.title}</h2>
+    <div>
+      <h3>{t.business.title}</h3>
+      <p>{t.business.text}</p>
+      <a class="button" href={chat(t.business.message)} rel="noopener">{t.business.cta}</a>
+    </div>
+    <div>
+      <h3>{t.hire.title}</h3>
+      <p>{t.hire.text}</p>
+      <div class="actions">
+        <a class="button" href={site.cv[lang]}>{t.hire.cta}</a>
+        <a class="button line" href={site.github} rel="me noopener">{t.hire.github}</a>
+        <a class="button line" href={`mailto:${site.email}`}>{t.hire.mail}</a>
+      </div>
+      <p class="mail">{site.email}</p>
+    </div>
+    <p class="note">{t.note}</p>
+  </div>
+</footer>
+<style>
+  .contact { background: var(--khaki); color: var(--dark); --ink: var(--dark); --ground: var(--light); }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(28px, 6vw, 100px); }
+  h2 { grid-column: 1 / -1; font-size: clamp(52px, 8vw, 136px); }
+  h3 { font-size: clamp(30px, 3vw, 46px); margin-bottom: 10px; }
+  p { font-size: 20px; margin-bottom: 20px; max-width: 28em; }
+  .mail { margin: 14px 0 0; font-size: 18px; }
+  .note { grid-column: 1 / -1; margin: 30px 0 0; font-size: 17px; max-width: none; }
+  @media (max-width: 820px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>

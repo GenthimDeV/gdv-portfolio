@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import ProjectSection from './ProjectSection.astro';
+import Order from './Order.astro';
+import Contact from './Contact.astro';
+import { projects } from '../data/projects';
+import type { Locale } from '../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+---
+<Base lang={lang}>
+  <Hero lang={lang} />
+  <main id="main">
+    {projects.map((p, i) => (
+      <>
+        <ProjectSection project={p} lang={lang} flip={i % 2 === 1} />
+        {p.key === 'surco' && <Order lang={lang} />}
+      </>
+    ))}
+  </main>
+  <Contact lang={lang} />
+</Base>
+<script>
+  // Los enlaces de la página bajan con suavidad; sin JavaScript son anclas normales.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = (e.target as Element).closest('a');
+    if (!link?.hash || link.pathname !== location.pathname || link.host !== location.host) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    history.replaceState(null, '', link.hash);
+  });
+</script>

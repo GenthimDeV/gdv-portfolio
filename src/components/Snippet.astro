@@ -1,0 +1,23 @@
+---
+import { Code } from 'astro:components';
+interface Props { code: string; lang: 'ts' | 'python' | 'sql'; path?: string; href?: string; link?: string }
+const { code, lang, path, href, link } = Astro.props;
+const files = import.meta.glob<string>('../code/*.txt', { query: '?raw', import: 'default', eager: true });
+const source = files[`../code/${code}.txt`].trimEnd();
+---
+<div class="snippet">
+  {path && <p>{path}{href && <a href={href} rel="noopener">{link}</a>}</p>}
+  <Code code={source} lang={lang} theme="css-variables" />
+</div>
+<style>
+  .snippet { background: var(--dark); color: var(--light); border-radius: 10px; padding-bottom: 24px; box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.55); overflow: hidden; }
+  p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 15px 26px; margin-bottom: 20px; border-bottom: 2px solid #3a333d; font-weight: 700; font-size: 17px; }
+  p:only-child { margin: 0; }
+  a { text-decoration: underline; text-underline-offset: 5px; }
+  .snippet :global(pre) { padding: 0 26px; overflow-x: auto; font: 500 15px/1.65 var(--mono); }
+  .snippet > :global(pre:first-child) { padding-top: 24px; }
+  @media (max-width: 820px) {
+    p { padding: 13px 18px; }
+    .snippet :global(pre) { padding: 0 18px; font-size: 13.5px; }
+  }
+</style>

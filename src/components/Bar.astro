@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import { home, site } from '../data/site';
+import { other, texts, type Locale } from '../i18n';
+
+interface Props { lang: Locale; slug?: string }
+const { lang, slug } = Astro.props;
+const t = texts[lang].nav;
+const o = other(lang);
+---
+<div class="bar">
+  <a class="logo" href={home(lang)} aria-label={t.home}><Logo /></a>
+  <nav aria-label={t.label}>
+    <a class="wide" href={`${home(lang)}#surco`}>{t.projects}</a>
+    <a class="wide" href={site.cv[lang]}>{t.cv}</a>
+    <a class="wide" href={`${home(lang)}#hola`}>{t.talk}</a>
+    <a href={`${home(o)}${slug ? `${slug}/` : ''}`} lang={o} hreflang={o}>{t.other}</a>
+    <button type="button" data-search-open aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8"></circle><path d="M13 13l5 5"></path></svg>
+      {t.search}
+    </button>
+  </nav>
+</div>
+<style>
+  .bar { position: absolute; z-index: 6; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px var(--m); }
+  .logo { padding: 7px 0; color: var(--mark, var(--khaki)); }
+  .logo :global(svg) { display: block; height: 34px; width: auto; }
+  nav { display: flex; align-items: center; gap: 30px; font-weight: 650; }
+  nav a { padding: 11px 0; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 7px; }
+  button { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-weight: 650; }
+  @media (max-width: 820px) {
+    .wide { display: none; }
+    nav { gap: 20px; }
+  }
+</style>

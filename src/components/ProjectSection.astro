@@ -1,0 +1,50 @@
+---
+import Shots from './Shots.astro';
+import Snippet from './Snippet.astro';
+import Switch from './Switch.astro';
+import { demoUrl, fileUrl, type Project } from '../data/projects';
+import { casePath } from '../data/site';
+import { texts, type Locale } from '../i18n';
+interface Props { project: Project; lang: Locale; flip?: boolean }
+const { project: p, lang, flip } = Astro.props;
+const t = texts[lang];
+const own = t.projects[p.key];
+const main = p.snippets[0];
+---
+<section class:list={['project', { flip }]} id={p.slug} style={`--ground:${p.colors.ground};--ink:${p.colors.ink}`} aria-labelledby={`t-${p.key}`}>
+  <div class="wrap grid">
+    <div class="copy">
+      <Switch lang={lang} />
+      <h2 id={`t-${p.key}`}>{p.name}</h2>
+      <p class="tagline">{own.line}</p>
+      <ul class="out">{own.out.map((x) => <li>{x}</li>)}</ul>
+      <ul class="in">{own.in.map((x) => <li>{x}</li>)}</ul>
+      <p class="stack">{p.stack.slice(0, 4).join(', ')}.{own.tests > 0 && ` ${own.tests} ${t.common.tests}.`}</p>
+      <div class="actions">
+        <a class="button" href={demoUrl(p, lang)} rel="noopener">{t.common.demo}</a>
+        <a class="button line" href={casePath(lang, p.slug)} aria-label={`${t.common.how}: ${p.name}`}>{t.common.how}</a>
+      </div>
+    </div>
+    <div class="see">
+      <div class="out"><Shots project={p} lang={lang} flip={flip} /></div>
+      <div class="in"><Snippet {...main} href={fileUrl(p, main.path)} link={t.case.original} /></div>
+    </div>
+  </div>
+</section>
+<style>
+  .project { background: var(--ground); color: var(--ink); overflow: hidden; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px clamp(32px, 5vw, 88px); align-items: center; }
+  .flip .grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .flip .see { order: -1; }
+  h2 { font-size: clamp(68px, 9vw, 150px); margin-top: 24px; }
+  .tagline { font-size: 23px; font-weight: 650; line-height: 1.35; margin: 14px 0 22px; text-wrap: pretty; }
+  li { padding: 12px 0; border-top: 2px solid color-mix(in srgb, currentColor 26%, transparent); }
+  .stack { margin: 20px 0 24px; font-weight: 650; }
+  @media (max-width: 820px) {
+    .grid, .flip .grid { grid-template-columns: minmax(0, 1fr); }
+    .see { order: -1; }
+    .tagline { font-size: 21px; }
+    .copy :global(.switch) { display: flex; }
+    .copy :global(.switch button) { flex: 1; }
+  }
+</style>
