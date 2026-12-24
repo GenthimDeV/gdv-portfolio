@@ -1,0 +1,5 @@
+const n = Math.max(2, Math.ceil(width / 8));
+const arc = Array.from({ length: n * 2 + 1 }, (_, i) => {
+  const a = ((angle + (width * (i - n)) / n) * Math.PI) / 180;
+  return `${(x + reach * Math.cos(a)).toFixed(1)}px ${(y + reach * Math.sin(a)).toFixed(1)}px`;
+});

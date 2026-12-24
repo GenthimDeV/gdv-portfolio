@@ -1,0 +1,4 @@
+plato = Plato.objects.filter(
+    pk=plato_id, local=local, en_carta=True).first()
+if plato is None:
+    raise NoSePuede("Ese plato ya no está en la carta.")

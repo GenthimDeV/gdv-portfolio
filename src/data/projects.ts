@@ -32,7 +32,10 @@ export interface Project {
   name: string;
   demo: string;
   repo: string;
-  colors: { ground: string; ink: string };
+  /** `walk` es el fondo del recorrido paso a paso. */
+  colors: { ground: string; ink: string; walk: string; walkInk: string };
+  /** Dónde está la prueba que imita la carrera, y cuánta gente corre. */
+  race?: { people: number; path: string };
   letter: ImageMetadata;
   mesh: ImageMetadata;
   alone: ImageMetadata;
@@ -49,9 +52,10 @@ export const projects: Project[] = [
     key: 'surco',
     slug: 'surco',
     name: 'Surco',
-    demo: 'https://surco-demo.pages.dev',
+    demo: 'https://gdv-surco.pages.dev',
     repo: 'https://github.com/GenthimDeV/surco',
-    colors: { ground: '#0b5a43', ink: '#e9f4ee' },
+    colors: { ground: '#0b5a43', ink: '#e9f4ee', walk: '#084634', walkInk: '#e9f4ee' },
+    race: { people: 25, path: 'tests/compra.test.ts' },
     letter: letterG,
     mesh: meshG,
     alone: aloneG,
@@ -67,9 +71,10 @@ export const projects: Project[] = [
     key: 'comanda',
     slug: 'comanda',
     name: 'Comanda',
-    demo: 'https://comanda-gdv.pages.dev',
+    demo: 'https://gdv-comanda.pages.dev',
     repo: 'https://github.com/GenthimDeV/comanda',
-    colors: { ground: '#8d2417', ink: '#f7ecd8' },
+    colors: { ground: '#8d2417', ink: '#f7ecd8', walk: '#651509', walkInk: '#f7ecd8' },
+    race: { people: 8, path: 'sala/tests/test_servicios.py' },
     letter: letterD,
     mesh: meshD,
     alone: aloneD,
@@ -87,7 +92,7 @@ export const projects: Project[] = [
     name: 'Café Faro',
     demo: 'https://cafe-faro.pages.dev',
     repo: 'https://github.com/GenthimDeV/Cafe-Faro',
-    colors: { ground: '#f0a01a', ink: '#1d191f' },
+    colors: { ground: '#f0a01a', ink: '#1d191f', walk: '#0b1c2c', walkInk: '#fdf0d4' },
     letter: letterV,
     mesh: meshV,
     alone: aloneV,
@@ -106,3 +111,5 @@ export const projects: Project[] = [
 export const fileUrl = (p: Project, path: string) => `${p.repo}/blob/main/${path}`;
 /** Café Faro es la única demo que también está en inglés. */
 export const demoUrl = (p: Project, lang: Locale) => (p.key === 'faro' ? `${p.demo}/${lang}/` : p.demo);
+/** Ancla del recorrido de cada proyecto en la portada. */
+export const walkId = (p: Project) => `${p.slug}-paso-a-paso`;

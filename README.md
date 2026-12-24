@@ -20,7 +20,7 @@ Las tres marcas son inventadas.
 
 - **Tocar una letra:** la pantalla toma el color de su proyecto y las otras dos se apagan.
 - **Ver por fuera o por dentro:** un interruptor cambia toda la página entre lo que se ve y el código que hay detrás.
-- **Seguir un pedido:** qué pasa en Surco desde que tocas «Comprar» hasta que se paga, y una carrera de 25 personas por la última copia.
+- **Seguir cada proyecto paso a paso:** un pedido de Surco, una comanda de Comanda y la luz de Café Faro, con su código. Y ponerlos a prueba: 25 personas a por la última copia, 8 grupos a por la misma mesa, o mover el haz a mano.
 - **Buscar:** con el botón, con `/` o con `Ctrl K`. No distingue tildes.
 - **Perderse:** la página de error tiene las letras por el suelo.
 
@@ -29,7 +29,7 @@ Las tres marcas son inventadas.
 ## Cómo está hecha
 
 - **Astro 6 y TypeScript estricto.** Salida estática, sin framework de interfaz ni librerías de animación.
-- **Las letras** son el trazado del logo, extruido y renderizado en Blender. Se guardan como imágenes en AVIF y WebP, así que no se carga ningún motor 3D. La portada baja unos 150 KB en el móvil.
+- **Las letras** son el trazado del logo, extruido y renderizado en Blender. Se guardan como imágenes en AVIF y WebP, así que no se carga ningún motor 3D. Mientras llegan se ve un borrón de cada una, y la malla no se pide hasta el final.
 - **El código que se enseña** está en `src/code`, sacado de cada repositorio y partido en líneas cortas. Se colorea al compilar, sin JavaScript.
 - **Los dos idiomas** comparten forma: si falta un texto en inglés, no compila.
 - **Nada se mueve solo.** Todo movimiento responde a un toque, y con `prefers-reduced-motion` no hay ninguno.

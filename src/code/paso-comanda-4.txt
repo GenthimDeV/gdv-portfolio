@@ -1,0 +1,3 @@
+if linea is None or linea.estado != desde or desde not in PASO:
+    return linea
+linea.estado = PASO[linea.estado]

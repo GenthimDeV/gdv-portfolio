@@ -1,0 +1,3 @@
+const k = still.matches
+  ? 1
+  : Math.min(1, (performance.now() - t0) / ms);

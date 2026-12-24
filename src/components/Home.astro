@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from './Hero.astro';
 import ProjectSection from './ProjectSection.astro';
-import Order from './Order.astro';
+import Walk from './Walk.astro';
 import Contact from './Contact.astro';
 import { projects } from '../data/projects';
 import type { Locale } from '../i18n';
@@ -15,7 +15,7 @@ const { lang } = Astro.props;
     {projects.map((p, i) => (
       <>
         <ProjectSection project={p} lang={lang} flip={i % 2 === 1} />
-        {p.key === 'surco' && <Order lang={lang} />}
+        <Walk project={p} lang={lang} />
       </>
     ))}
   </main>

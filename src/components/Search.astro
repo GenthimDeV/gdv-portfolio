@@ -1,5 +1,5 @@
 ---
-import { demoUrl, projects } from '../data/projects';
+import { demoUrl, projects, walkId } from '../data/projects';
 import { casePath, chat, home, site } from '../data/site';
 import { texts, type Locale } from '../i18n';
 interface Props { lang: Locale }
@@ -14,7 +14,7 @@ const entries: Entry[] = [
     ...t.projects[p.key].problems.map((x, i) => ({ where: p.name, title: x.title, kind: k.code, href: `${casePath(lang, p.slug)}#p${i + 1}`, words: s.words.problems[projects.indexOf(p)][i] })),
     { where: p.name, title: t.common.demo, kind: k.demo, href: demoUrl(p, lang), words: `demo ${s.words[p.key]}` },
   ]),
-  { where: 'Surco', title: t.order.title, kind: k.page, href: `${home(lang)}#pedido`, words: s.words.order },
+  ...projects.map((p) => ({ where: p.name, title: t.walks[p.key].title, kind: k.page, href: `${home(lang)}#${walkId(p)}`, words: s.words.walks[p.key] })),
   { where: t.nav.talk, title: s.talk, kind: k.talk, href: chat(t.contact.business.message), words: s.words.talk },
   { where: t.nav.talk, title: site.email, kind: t.contact.hire.mail, href: `mailto:${site.email}`, words: s.words.mail },
   { where: 'Diago', title: t.nav.cv, kind: k.file, href: site.cv[lang], words: s.words.cv },

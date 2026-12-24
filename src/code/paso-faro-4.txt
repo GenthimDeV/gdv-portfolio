@@ -1,0 +1,3 @@
+const [x, y] = this.centre();
+this.day.style.setProperty(
+  '--beam', beamShape(x, y, this.aim));

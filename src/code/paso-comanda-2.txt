@@ -1,0 +1,4 @@
+platos = Counter(x.plato_id for x in lineas)
+gasto = Counter()
+for r in Receta.objects.filter(plato_id__in=platos):
+    gasto[r.ingrediente_id] += r.cantidad * platos[r.plato_id]

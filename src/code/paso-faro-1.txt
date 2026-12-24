@@ -1,0 +1,5 @@
+toggle() {
+  const rest = this.rest();
+  if (this.lit) this.to(rest, 800);
+  else this.to({ angle: this.aim.angle, width: DAY }, 900);
+}

@@ -1,0 +1,4 @@
+def partes(importe: int, n: int) -> list[int]:
+    """Reparte sin perder centavos."""
+    base, resto = divmod(importe, n)
+    return [base + (i < resto) for i in range(n)]

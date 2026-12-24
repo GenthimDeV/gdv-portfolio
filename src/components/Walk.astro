@@ -1,0 +1,247 @@
+---
+import Img from './Img.astro';
+import Snippet from './Snippet.astro';
+import faroDay from '../assets/faro-dia.webp';
+import faroNight from '../assets/faro-noche.webp';
+import { fileUrl, walkId, type Project } from '../data/projects';
+import { texts, type Locale } from '../i18n';
+interface Props { project: Project; lang: Locale }
+const { project: p, lang } = Astro.props;
+const t = texts[lang].walks;
+const own = t[p.key];
+const race = 'race' in own ? own.race : undefined;
+const play = 'play' in own ? own.play : undefined;
+const id = walkId(p);
+const code = p.key === 'comanda' ? 'python' : 'ts';
+const tower = { widths: [240, 420, 640], sizes: '260px' };
+---
+<section class={`walk ${p.key}`} id={id} data-walk data-done={race?.done} style={`--ground:${p.colors.walk};--ink:${p.colors.walkInk}`} aria-labelledby={`t-${id}`}>
+  <div class="wrap">
+    <h2 id={`t-${id}`}>{own.title}</h2>
+    <p class="lead">{own.text}</p>
+
+    <div data-steps>
+      <div class="track">
+        <span class="groove" aria-hidden="true"><i data-groove></i></span>
+        <ol aria-label={t.steps}>
+          {own.steps.map((s, i) => (
+            <li><button type="button" data-step aria-current={i === 0 ? 'step' : undefined}><i class="piece" aria-hidden="true"></i><span>{s.title}</span></button></li>
+          ))}
+        </ol>
+      </div>
+      <div class="stage" aria-live="polite">
+        {own.steps.map((s, i) => (
+          <div class="step" data-detail hidden={i > 0}>
+            <div><h3>{s.title}</h3><p>{s.text}</p></div>
+            <Snippet code={`paso-${p.key}-${i + 1}`} lang={code} />
+          </div>
+        ))}
+      </div>
+      <div class="actions">
+        <button type="button" class="button" data-next data-label={t.next} data-again={t.again}>{t.next}</button>
+        <button type="button" class="button line" data-open>{(race ?? play)!.open}</button>
+      </div>
+    </div>
+
+    <div class="extra" data-extra hidden>
+      <h3 tabindex="-1">{(race ?? play)!.title}</h3>
+      <p class="sub">{(race ?? play)!.text}</p>
+      {race && (
+        <>
+          <div class:list={['crowd', { few: p.race!.people < 13 }]} aria-hidden="true">{Array.from({ length: p.race!.people }, (_, i) => <span data-person><i class="piece"></i>{i + 1}</span>)}</div>
+          <p class="result" role="status" data-result></p>
+        </>
+      )}
+      {play && (
+        <div class="play" data-play data-day={play.day}>
+          <div class="scene" role="img" aria-label={play.alt}>
+            <div class="layer night"><p class="display">{play.words.map((w) => <span>{w}</span>)}</p><Img src={faroNight} alt="" {...tower} class="tower" /></div>
+            <div class="layer day" data-cut><p class="display">{play.words.map((w) => <span>{w}</span>)}</p><Img src={faroDay} alt="" {...tower} class="tower" blur={false} /></div>
+          </div>
+          <div class="controls">
+            <label>{play.angle}<input type="range" min="90" max="270" value="192" data-angle /></label>
+            <label>{play.width}<input type="range" min="4" max="180" value="16" data-width /></label>
+          </div>
+          <pre class="shape" tabindex="0"><code data-shape></code></pre>
+        </div>
+      )}
+      <div class="actions">
+        {race && <button type="button" class="button" data-again>{t.repeat}</button>}
+        <button type="button" class="button line" data-close>{t.back}</button>
+      </div>
+      {race && <p class="note">{t.note} <a href={fileUrl(p, p.race!.path)} rel="noopener">{t.link}</a></p>}
+    </div>
+  </div>
+</section>
+<style>
+  .walk { background: var(--ground); color: var(--ink); overflow: hidden; scroll-margin-top: 0; }
+  h2 { font-size: clamp(52px, 7vw, 116px); }
+  .lead { font-size: 22px; font-weight: 600; margin: 12px 0 44px; }
+  /* Cada proyecto camina con lo suyo: un disco, un plato y una lámpara. */
+  .surco { --piece: radial-gradient(closest-side, var(--ground) 14%, #d2402a 15% 56%, #17181a 58% 99%, transparent); --groove: #2f7560; --dim: #a5c4b8; }
+  .comanda { --piece: radial-gradient(closest-side, #e0913a 26%, #c8402c 27% 44%, #fff8ea 46% 72%, #d8c7a6 74% 79%, #fff8ea 81% 99%, transparent); --groove: #97402f; --dim: #dcb3a4; }
+  .faro { --piece: radial-gradient(closest-side, #fff6dc 30%, #f6a81c 34% 62%, #35597a 64% 99%, transparent); --groove: #35597a; --dim: #a9c0d3; }
+  .piece { display: block; flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--piece); transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), filter 0.3s, box-shadow 0.3s; }
+  .track { position: relative; }
+  ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .groove { position: absolute; left: calc(-1 * var(--m) - 50vw); right: calc(-1 * var(--m) - 50vw); top: 30px; height: 6px; background: var(--groove); }
+  .groove i { display: block; height: 100%; width: calc(50vw + var(--m) + var(--at, 0px)); background: var(--ink); transition: width 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  li { position: relative; }
+  ol button { display: grid; gap: 26px; width: 100%; text-align: left; font: 400 26px/1.1 var(--display); }
+  ol button:not(.past, [aria-current]) .piece { filter: grayscale(0.8) brightness(0.55); }
+  ol [aria-current] .piece { transform: scale(1.36); box-shadow: 0 0 0 5px var(--ground), 0 0 0 8px var(--ink); }
+  ol button:not(.past, [aria-current]) span { color: var(--dim); }
+  .stage { margin: 40px 0 30px; }
+  .step { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px clamp(24px, 5vw, 80px); align-items: center; min-height: 236px; }
+  h3 { font-size: clamp(36px, 4vw, 60px); }
+  .step p { font-size: 21px; margin-top: 12px; max-width: 26em; }
+  .sub { font-size: 21px; margin: 8px 0 28px; }
+  .crowd { display: grid; grid-template-columns: repeat(13, 1fr); gap: 18px 12px; }
+  .crowd.few { grid-template-columns: repeat(8, 1fr); }
+  .crowd span { display: grid; justify-items: center; gap: 12px; font-weight: 700; font-size: 17px; }
+  .crowd .piece { width: 54px; height: 54px; }
+  .few .piece { width: 84px; height: 84px; }
+  .crowd.few span { gap: 18px; }
+  .crowd .wait .piece { transform: scale(0.8); filter: brightness(0.7); }
+  .crowd .lost { color: var(--dim); }
+  .crowd .lost .piece { filter: grayscale(1) brightness(0.6); transform: scale(0.72); }
+  .crowd .won .piece { transform: scale(1.12); box-shadow: 0 0 0 4px var(--ground), 0 0 0 8px #f6c65b; }
+  .result { min-height: 3em; font-size: 22px; font-weight: 700; margin: 26px 0 14px; max-width: 34em; }
+  .note { margin-top: 20px; font-size: 17px; }
+  .note a { font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+  .play { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 24px clamp(24px, 4vw, 64px); margin-bottom: 28px; }
+  .scene { position: relative; grid-row: 1 / 3; height: 440px; border-radius: 10px; overflow: hidden; }
+  .layer { position: absolute; inset: 0; }
+  .night { background: #1a3650; color: #fdf0d4; }
+  .day { background: #f6a81c; color: #0b1c2c; }
+  .layer p { position: absolute; left: 6%; top: 15%; font-size: clamp(44px, 5.6vw, 88px); }
+  .layer p span { display: block; }
+  .scene :global(.tower) { position: absolute; right: 7%; bottom: -10px; height: 94%; width: auto; aspect-ratio: 1000 / 1600; }
+  .controls { display: grid; gap: 22px; }
+  .controls label { display: grid; gap: 8px; font-weight: 700; font-size: 19px; }
+  input { width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; }
+  input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--groove); }
+  input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--groove); }
+  input::-webkit-slider-thumb { appearance: none; width: 38px; height: 38px; margin-top: -16px; border-radius: 50%; background: var(--piece); }
+  input::-moz-range-thumb { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--piece); }
+  .shape { align-self: start; height: 212px; overflow: auto; padding: 20px 22px; border-radius: 10px; background: var(--dark); color: #e0a56b; font: 500 15px/1.6 var(--mono); white-space: pre-wrap; }
+  @media (max-width: 820px) {
+    .lead { margin-bottom: 30px; font-size: 20px; }
+    ol { gap: 6px; }
+    ol button { place-items: center; }
+    ol span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    ol .piece { width: 44px; height: 44px; }
+    .groove { top: 19px; }
+    .stage { margin: 32px 0 24px; }
+    .step { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .step p, .sub { font-size: 19px; }
+    .crowd { grid-template-columns: repeat(5, 1fr); }
+    .crowd.few { grid-template-columns: repeat(4, 1fr); }
+    .few .piece { width: 62px; height: 62px; }
+    .play { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+    .scene { grid-row: auto; height: 340px; }
+    .layer p { left: 5%; top: 8%; }
+    .scene :global(.tower) { height: 82%; right: 2%; }
+    .shape { height: 150px; font-size: 13.5px; }
+  }
+</style>
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-walk]').forEach((root) => {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const $$ = <T extends HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+
+    // Los cinco pasos.
+    const steps = $$<HTMLButtonElement>('[data-step]');
+    const details = $$('[data-detail]');
+    const next = $<HTMLButtonElement>('[data-next]');
+    const track = $('.track');
+    let at = 0;
+    const line = () => {
+      const piece = steps[at].getBoundingClientRect();
+      const box = track.getBoundingClientRect();
+      const mark = steps[at].querySelector<HTMLElement>('.piece')!;
+      if (box.width) $('[data-groove]').style.setProperty('--at', `${piece.left - box.left + mark.offsetLeft - steps[at].offsetLeft + mark.offsetWidth / 2}px`);
+    };
+    const go = (n: number) => {
+      at = n;
+      steps.forEach((s, i) => {
+        s.classList.toggle('past', i < n);
+        if (i === n) s.setAttribute('aria-current', 'step');
+        else s.removeAttribute('aria-current');
+      });
+      details.forEach((d, i) => (d.hidden = i !== n));
+      next.textContent = (n === steps.length - 1 ? next.dataset.again : next.dataset.label)!;
+      line();
+    };
+    steps.forEach((s, i) => s.addEventListener('click', () => go(i)));
+    next.addEventListener('click', () => go((at + 1) % steps.length));
+    new ResizeObserver(line).observe(track);
+
+    // La carrera: todos llegan a la vez, se ponen en fila y solo el primero lo consigue.
+    const people = $$('[data-person]');
+    let turn = 0;
+    const race = () => {
+      const result = $('[data-result]');
+      clearTimeout(turn);
+      result.textContent = '';
+      people.forEach((p) => (p.className = 'wait'));
+      const queue = people.map((_, i) => ({ i, r: Math.random() })).sort((a, b) => a.r - b.r).map((x) => x.i);
+      const pause = 1400 / people.length;
+      const serve = (k: number) => {
+        people[queue[k]].className = k === 0 ? 'won' : 'lost';
+        if (k + 1 === queue.length) result.textContent = root.dataset.done!.replace('{n}', String(queue[0] + 1));
+        else if (still.matches) serve(k + 1);
+        else turn = window.setTimeout(serve, k === 0 ? 420 : pause, k + 1);
+      };
+      turn = window.setTimeout(serve, still.matches ? 0 : 650, 0);
+    };
+
+    // La luz de Café Faro, con la misma cuenta que hace su web.
+    const play = root.querySelector<HTMLElement>('[data-play]');
+    const light = () => {
+      if (!play) return;
+      const angle = Number($<HTMLInputElement>('[data-angle]').value);
+      const width = Number($<HTMLInputElement>('[data-width]').value);
+      const scene = $('.scene').getBoundingClientRect();
+      const tower = $('[data-cut] .tower').getBoundingClientRect();
+      if (!tower.width) return;
+      const x = tower.left - scene.left + tower.width * 0.472;
+      const y = tower.top - scene.top + tower.height * 0.2575;
+      const n = Math.max(2, Math.ceil(width / 8));
+      const arc = Array.from({ length: n * 2 + 1 }, (_, i) => {
+        const a = ((angle + (width * (i - n)) / n) * Math.PI) / 180;
+        return `${Math.round(x + 1500 * Math.cos(a))}px ${Math.round(y + 1500 * Math.sin(a))}px`;
+      });
+      const day = width > 179;
+      const shape = `polygon(\n  ${[`${Math.round(x)}px ${Math.round(y)}px`, ...arc].join(',\n  ')}\n)`;
+      $('[data-cut]').style.clipPath = day ? 'none' : shape;
+      $('[data-shape]').textContent = day ? `clip-path: none;\n\n/* ${play.dataset.day} */` : `clip-path: ${shape};`;
+    };
+    if (play) {
+      play.addEventListener('input', light);
+      new ResizeObserver(light).observe($('.scene'));
+    }
+
+    const swap = (extra: boolean) => {
+      $('[data-extra]').hidden = !extra;
+      $('[data-steps]').hidden = extra;
+      clearTimeout(turn);
+    };
+    $('[data-open]').addEventListener('click', () => {
+      swap(true);
+      $('[data-extra] h3').focus({ preventScroll: true });
+      root.scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' });
+      if (play) light();
+      else race();
+    });
+    root.querySelector('[data-extra] [data-again]')?.addEventListener('click', race);
+    $('[data-close]').addEventListener('click', () => {
+      swap(false);
+      line();
+      $('[data-open]').focus({ preventScroll: true });
+    });
+    go(0);
+  });
+</script>
