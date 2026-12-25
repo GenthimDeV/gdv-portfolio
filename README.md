@@ -29,7 +29,8 @@ Las tres marcas son inventadas.
 ## Cómo está hecha
 
 - **Astro 6 y TypeScript estricto.** Salida estática, sin framework de interfaz ni librerías de animación.
-- **Las letras** son el trazado del logo, extruido y renderizado en Blender. Se guardan como imágenes en AVIF y WebP, así que no se carga ningún motor 3D. Mientras llegan se ve un borrón de cada una, y la malla no se pide hasta el final.
+- **Las letras** son el trazado del logo, extruido y renderizado en Blender. Se guardan como imágenes en AVIF y WebP, así que no se carga ningún motor 3D. La malla no se pide hasta el final.
+- **Nada se ve a medias.** Mientras llegan las imágenes se ve un borrón de cada una, y las tres letras se cambian a la vez por las buenas. El texto sale de una vez con su tipografía, que va dentro de la página, solo con las letras que se usan.
 - **El código que se enseña** está en `src/code`, sacado de cada repositorio y partido en líneas cortas. Se colorea al compilar, sin JavaScript.
 - **Los dos idiomas** comparten forma: si falta un texto en inglés, no compila.
 - **Nada se mueve solo.** Todo movimiento responde a un toque, y con `prefers-reduced-motion` no hay ninguno.

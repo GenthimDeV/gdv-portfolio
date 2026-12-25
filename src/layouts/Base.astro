@@ -1,8 +1,4 @@
 ---
-import '@fontsource/anton/latin-400.css';
-import '@fontsource-variable/schibsted-grotesk/wght.css';
-import display from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
-import text from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Search from '../components/Search.astro';
 import { locales, texts, type Locale } from '../i18n';
@@ -17,7 +13,7 @@ const path = (l: Locale) => new URL(`${home(l)}${slug ? `${slug}/` : ''}`, Astro
 const og = new URL('/og-image.png', Astro.site).href;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} style={`background:${color}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,8 +21,16 @@ const og = new URL('/og-image.png', Astro.site).href;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content={color} />
-    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Cada imagen cambia su borrón por la buena cuando ya está entera. Las de un mismo grupo, todas a la vez.
+      document.documentElement.className = 'js';
+      document.addEventListener('load', ({ target: img }) => {
+        if (img.tagName !== 'IMG') return;
+        const group = img.closest('[data-together]');
+        const set = group ? [...group.querySelectorAll('img')] : [img];
+        if (set.every((i) => i.complete)) Promise.all(set.map((i) => i.decode().catch(() => {}))).then(() => set.forEach((i) => i.removeAttribute('data-tiny')));
+      }, true);
+    </script>
     {index ? (
       <>
         <link rel="canonical" href={path(lang)} />

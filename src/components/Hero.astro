@@ -1,6 +1,7 @@
 ---
 import Img from './Img.astro';
 import Bar from './Bar.astro';
+import Fonts from './Fonts.astro';
 import Switch from './Switch.astro';
 import { projects } from '../data/projects';
 import { texts, type Locale } from '../i18n';
@@ -16,13 +17,16 @@ const zones = [[4, 37.5, 33], [42, 23.5, 18], [66, 27, 2]];
 <header class="hero" id="top" data-hero>
   {projects.map((p) => <div class="tint" data-tint style={`background:${p.colors.ground}`} aria-hidden="true"></div>)}
   <Bar lang={lang} />
-  <div class="scene" data-letters aria-hidden="true">
+  <div class="scene" data-letters data-together aria-hidden="true">
     {projects.map((p) => <Img {...common} src={p.letter} eager first />)}
   </div>
+  <Fonts />
   <div class="mesh" aria-hidden="true">
-    <div class="scene" data-letters data-mesh>
-      {/* La malla no se ve hasta tocar «Por dentro»: se pide cuando ya ha llegado todo lo demás. */}
-      <template>{projects.map((p) => <Img {...common} src={p.mesh} quality={42} blur={false} eager />)}</template>
+    <div class="sheet">
+      <div class="scene" data-letters data-mesh>
+        {/* La malla no se ve hasta tocar «Por dentro»: se pide cuando ya ha llegado todo lo demás. */}
+        <template>{projects.map((p) => <Img {...common} src={p.mesh} quality={42} blur={false} eager />)}</template>
+      </div>
     </div>
   </div>
   <div class="edge" aria-hidden="true"></div>
@@ -52,17 +56,19 @@ const zones = [[4, 37.5, 33], [42, 23.5, 18], [66, 27, 2]];
 
 <style>
   .hero { position: relative; height: 100svh; min-height: 620px; max-height: 1040px; overflow: hidden; background: radial-gradient(circle at 66% 62%, #443b47, var(--aubergine) 58%); }
-  .tint { position: absolute; inset: 0; clip-path: circle(0 at var(--x, 60%) var(--y, 60%)); transition: clip-path 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
-  .tint.on { clip-path: circle(150% at var(--x, 60%) var(--y, 60%)); }
+  /* El color crece desde la letra y la malla entra por la izquierda solo con transformaciones: el teléfono no repinta nada. */
+  .tint { position: absolute; left: var(--x, 60%); top: var(--y, 60%); width: 10vmax; height: 10vmax; margin: -5vmax; border-radius: 50%; transform: scale(0); transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  .tint.on { transform: scale(36); }
   .scene { position: absolute; right: max(-1vw, -20px); bottom: -1.5svh; height: min(100svh - 54px, 63vw); aspect-ratio: 1700 / 1615; pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent, #000 5%); mask: linear-gradient(90deg, transparent, #000 5%); }
   .scene :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; transition: filter 0.4s, opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
   .scene.some :global(img) { filter: brightness(0.38) saturate(0.6); }
   .scene.some :global(img.on) { filter: none; transform: translateY(-1.2%) scale(1.02); }
-  .mesh { position: absolute; z-index: 2; inset: 0; background: radial-gradient(#3b3440 1.3px, transparent 1.6px) 0 0 / 26px 26px var(--dark); clip-path: inset(0 100% 0 0); transition: clip-path 0.9s cubic-bezier(0.5, 0, 0.2, 1); pointer-events: none; }
+  .mesh { position: absolute; z-index: 2; inset: 0; overflow: hidden; transform: translateX(-100%); transition: transform 0.9s cubic-bezier(0.5, 0, 0.2, 1); pointer-events: none; }
+  .sheet { position: absolute; inset: 0; background: radial-gradient(#3b3440 1.3px, transparent 1.6px) 0 0 / 26px 26px var(--dark); transform: translateX(100%); transition: inherit; }
   .mesh .scene { -webkit-mask: none; mask: none; }
   .mesh .scene.some :global(img) { filter: none; opacity: 0.2; }
   .mesh .scene.some :global(img.on) { opacity: 1; }
-  .edge { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 4px; background: var(--khaki); transform: translateX(-8px); transition: left 0.9s cubic-bezier(0.5, 0, 0.2, 1); pointer-events: none; }
+  .edge { position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 4px; background: var(--khaki); transform: translateX(-8px); transition: transform 0.9s cubic-bezier(0.5, 0, 0.2, 1); pointer-events: none; }
   .touch { z-index: 4; -webkit-mask: none; mask: none; }
   .touch button { position: absolute; bottom: 5%; border-radius: 12px; pointer-events: auto; }
   .says { position: absolute; z-index: 5; left: var(--m); top: 0; bottom: 0; width: min(43vw, 620px); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; pointer-events: none; }
@@ -82,8 +88,8 @@ const zones = [[4, 37.5, 33], [42, 23.5, 18], [66, 27, 2]];
   .hero[data-on]:not([data-dark-ink]) { --mark: var(--light); }
 
   /* Por dentro: la malla barre la escena y todo se lee en claro. */
-  :global(html[data-view='in']) .mesh { clip-path: inset(0); }
-  :global(html[data-view='in']) .edge { left: calc(100% + 12px); }
+  :global(html[data-view='in']) .mesh, :global(html[data-view='in']) .sheet { transform: none; }
+  :global(html[data-view='in']) .edge { transform: translateX(calc(100vw + 12px)); }
   :global(html[data-view='in']) .hero { --mark: var(--khaki); }
   :global(html[data-view='in']) .hero :global(.bar), :global(html[data-view='in']) .hero .view { color: var(--light); --ink: var(--light); --ground: var(--dark); }
   :global(html[data-view='in']) .says > * { --panel: var(--light) !important; }

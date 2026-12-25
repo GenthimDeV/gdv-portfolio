@@ -71,7 +71,7 @@ export const en: Dictionary = {
         { title: 'Two languages that never drift apart', text: 'English has to match the shape of the Spanish. If a single text is missing, the project won’t build and the mistake shows up before it’s published.' },
         { title: 'Numbers that add up', text: 'The cups left are worked out from the grams in the bag and in the recipe. Change one and the calendar changes.' },
       ],
-      limits: ['The subscription is simulated: nothing is charged or stored', 'The 3D objects are images, so they stay light on a phone', 'Without JavaScript it reads in full, always at night'],
+      limits: ['The subscription is simulated: nothing is charged or stored', 'The 3D objects are images, so they stay light on a phone', 'Without JavaScript it reads in full, but the light stays still'],
       demo: '',
     },
   },

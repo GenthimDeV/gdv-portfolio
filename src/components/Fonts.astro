@@ -1,0 +1,11 @@
+---
+// Las dos tipografías, solo con las letras y los pesos que se usan. Van dentro de la página: lo que está antes de este
+// componente se pinta ya, y lo que está después sale de una vez con su letra, sin pasar por otra.
+import display from '../assets/fonts/anton.woff2?inline';
+import text from '../assets/fonts/schibsted-grotesk.woff2?inline';
+
+const face = (family: string, src: string, weight: string) =>
+  `@font-face{font-family:'${family}';font-weight:${weight};font-display:block;src:url(${src}) format('woff2')}`;
+const css = `${face('Anton', display, '400')}${face('Schibsted Grotesk', text, '500 750')}.bar{visibility:visible}`;
+---
+<style is:inline set:html={css}></style>

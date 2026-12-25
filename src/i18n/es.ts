@@ -68,7 +68,7 @@ export const es = {
         { title: 'Que los dos idiomas vayan siempre a la par', text: 'El inglés tiene que cumplir la forma del español. Si falta un solo texto, el proyecto no compila y el error se ve antes de publicar.' },
         { title: 'Que los números cuadren', text: 'Las tazas que quedan se calculan con los gramos de la bolsa y de la receta. Si cambia uno, cambia el calendario.' },
       ],
-      limits: ['La suscripción es simulada: no se cobra ni se guarda nada', 'Los objetos 3D son imágenes, para que no pesen en el móvil', 'Sin JavaScript se lee entera, siempre de noche'],
+      limits: ['La suscripción es simulada: no se cobra ni se guarda nada', 'Los objetos 3D son imágenes, para que no pesen en el móvil', 'Sin JavaScript se lee entera, pero la luz no se mueve'],
       demo: '',
     },
   },

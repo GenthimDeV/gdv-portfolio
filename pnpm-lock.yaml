@@ -8,12 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/schibsted-grotesk':
-        specifier: ^5.2.0
-        version: 5.3.1
-      '@fontsource/anton':
-        specifier: ^5.3.0
-        version: 5.3.0
       astro:
         specifier: ^6.4.8
         version: 6.4.8(@types/node@22.20.8)(jiti@2.7.0)(lightningcss@1.33.0)(rollup@4.68.2)(yaml@2.9.1)
@@ -289,12 +283,6 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
-
-  '@fontsource-variable/schibsted-grotesk@5.3.1':
-    resolution: {integrity: sha512-DGwLap+tg8ssTRMU7ih/qbg9HKKWTe9AXGTbrJS9ikk/6YWUpSSiWPhTK0DpaQoTAuMlPoJEmn9RKP7fioBgSQ==}
-
-  '@fontsource/anton@5.3.0':
-    resolution: {integrity: sha512-OR1D5n124n2XRs66SbX7IjcOSptljEJE8FcDNnlni2y1/M6KpTx7cU2PIWzTSsBj4WFkHPw24On8qw3qkQZuTw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2112,10 +2100,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.27.7':
     optional: true
-
-  '@fontsource-variable/schibsted-grotesk@5.3.1': {}
-
-  '@fontsource/anton@5.3.0': {}
 
   '@img/colour@1.1.0': {}
 
