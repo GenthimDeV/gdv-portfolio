@@ -1,5 +1,5 @@
-// Sitio de la lámpara dentro de la imagen del faro.
-const t = this.tower.getBoundingClientRect();
-const s = this.scene.getBoundingClientRect();
+// Sitio de la lámpara: en la imagen del faro está siempre en el mismo punto.
+const t = scene.querySelector('[data-day] .tower')!.getBoundingClientRect();
+const s = scene.getBoundingClientRect();
 return [t.left - s.left + t.width * 0.472,
         t.top - s.top + t.height * 0.2575];
