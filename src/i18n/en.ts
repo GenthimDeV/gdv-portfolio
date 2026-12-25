@@ -45,7 +45,7 @@ export const en: Dictionary = {
       line: 'A restaurant’s system: floor, kitchen, bookings, menu and till in one place.',
       out: ['The floor tells you who has been waiting', 'Each person sees what their job needs', 'Two bookings never land on the same table'],
       in: ['Eight bookings for one table at once: one gets in', 'An order takes all its ingredients or none', 'Each role’s permissions are checked on the server'],
-      tests: 52,
+      tests: 53,
       intro: 'Restaurant dashboards tend to be tables of data. This one is the room itself: the table that has waited too long turns red, and a bar moves the night back and forth.',
       does: ['Says in one sentence what’s urgent and offers a fix', 'Shows what the room will look like in an hour', 'Lights up the tables where a booking fits', 'Marks a dish as sold out only when ingredients run out', 'Splits the bill without losing a cent', 'Closes the till and reports to the owner'],
       problems: [

@@ -42,7 +42,7 @@ export const es = {
       line: 'El sistema de un restaurante: sala, cocina, reservas, carta y caja en el mismo sitio.',
       out: ['La sala avisa sola de quién lleva esperando', 'Cada persona ve lo que necesita su puesto', 'Dos reservas nunca caen en la misma mesa'],
       in: ['Ocho reservas de la misma mesa a la vez: entra una', 'Una comanda descuenta todos sus ingredientes o ninguno', 'Los permisos de cada puesto se comprueban en el servidor'],
-      tests: 52,
+      tests: 53,
       intro: 'Los paneles de restaurante suelen ser tablas. Este es la sala: la mesa que espera de más se pone roja, y una barra mueve la noche hacia delante y hacia atrás.',
       does: ['Dice en una frase qué corre prisa y ofrece cómo resolverlo', 'Enseña cómo estará la sala dentro de una hora', 'Enciende las mesas donde cabe una reserva', 'Agota un plato solo cuando faltan sus ingredientes', 'Divide la cuenta sin perder un centavo', 'Cierra la caja e informa a la dueña'],
       problems: [
