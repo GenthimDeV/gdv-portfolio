@@ -17,4 +17,6 @@ export default defineConfig({
   site: 'https://gdv-portfolio.pages.dev',
   integrations: [english404],
   build: { inlineStylesheets: 'always' },
+  // Hay clientes con teléfonos que no se actualizan desde 2020: el CSS se traduce para ellos.
+  vite: { build: { cssTarget: ['chrome83', 'safari13.1'] } },
 });
