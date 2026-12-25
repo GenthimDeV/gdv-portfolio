@@ -127,7 +127,7 @@ export const es = {
   notFound: { title: 'Esta página se cayó', text: 'O nunca estuvo aquí. Los negocios siguen en pie.', cta: 'Volver al inicio' },
   search: {
     label: 'Buscar en la web',
-    placeholder: 'Prueba con «reservas» o «pagos»',
+    placeholder: 'Por ejemplo, «reservas»',
     empty: 'No hay nada con eso. Prueba con «pagos», «permisos» o «currículum».',
     close: 'Cerrar el buscador',
     kinds: { page: 'Página', code: 'Código', demo: 'Demo', talk: 'WhatsApp', file: 'PDF' },

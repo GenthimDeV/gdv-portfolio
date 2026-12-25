@@ -130,7 +130,7 @@ export const en: Dictionary = {
   notFound: { title: 'This page fell over', text: 'Or it was never here. The businesses are still standing.', cta: 'Back to the start' },
   search: {
     label: 'Search the site',
-    placeholder: 'Try “bookings” or “payments”',
+    placeholder: 'For example, “bookings”',
     empty: 'Nothing for that. Try “payments”, “permissions” or “résumé”.',
     close: 'Close search',
     kinds: { page: 'Page', code: 'Code', demo: 'Demo', talk: 'WhatsApp', file: 'PDF' },

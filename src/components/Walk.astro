@@ -87,7 +87,7 @@ const tower = { widths: [240, 420, 640], sizes: '260px' };
   .groove { position: absolute; left: calc(-1 * var(--m) - 50vw); right: calc(-1 * var(--m) - 50vw); top: 30px; height: 6px; background: var(--groove); }
   .groove i { display: block; height: 100%; width: calc(50vw + var(--m) + var(--at, 0px)); background: var(--ink); transition: width 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
   li { position: relative; }
-  ol button { display: grid; gap: 26px; width: 100%; text-align: left; font: 400 26px/1.1 var(--display); }
+  ol button { display: grid; gap: 26px; width: 100%; text-align: left; font: 400 clamp(20px, 1.72vw, 26px)/1.1 var(--display); }
   ol button:not(.past, [aria-current]) .piece { filter: grayscale(0.8) brightness(0.55); }
   ol [aria-current] .piece { transform: scale(1.36); box-shadow: 0 0 0 5px var(--ground), 0 0 0 8px var(--ink); }
   ol button:not(.past, [aria-current]) span { color: var(--dim); }
@@ -135,7 +135,12 @@ const tower = { widths: [240, 420, 640], sizes: '260px' };
     .stage { margin: 32px 0 24px; }
     .step { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .step p, .sub { font-size: 19px; }
-    .crowd { grid-template-columns: repeat(5, 1fr); }
+    .crowd { grid-template-columns: repeat(5, 1fr); gap: 10px 8px; }
+    .crowd span { gap: 7px; font-size: 16px; }
+    .crowd .piece { width: 42px; height: 42px; }
+    .sub { margin-bottom: 20px; }
+    .result { min-height: 4.5em; margin: 18px 0 12px; font-size: 20px; }
+    .few + .result { min-height: 3em; }
     .crowd.few { grid-template-columns: repeat(4, 1fr); }
     .few .piece { width: 62px; height: 62px; }
     .play { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }

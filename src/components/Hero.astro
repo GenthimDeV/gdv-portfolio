@@ -54,7 +54,7 @@ const zones = [[4, 37.5, 33], [42, 23.5, 18], [66, 27, 2]];
   .hero { position: relative; height: 100svh; min-height: 620px; max-height: 1040px; overflow: hidden; background: radial-gradient(circle at 66% 62%, #443b47, var(--aubergine) 58%); }
   .tint { position: absolute; inset: 0; clip-path: circle(0 at var(--x, 60%) var(--y, 60%)); transition: clip-path 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
   .tint.on { clip-path: circle(150% at var(--x, 60%) var(--y, 60%)); }
-  .scene { position: absolute; right: max(-1vw, -20px); bottom: -1.5svh; height: min(97svh, 63vw); aspect-ratio: 1700 / 1615; pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent, #000 5%); mask: linear-gradient(90deg, transparent, #000 5%); }
+  .scene { position: absolute; right: max(-1vw, -20px); bottom: -1.5svh; height: min(100svh - 54px, 63vw); aspect-ratio: 1700 / 1615; pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent, #000 5%); mask: linear-gradient(90deg, transparent, #000 5%); }
   .scene :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; transition: filter 0.4s, opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
   .scene.some :global(img) { filter: brightness(0.38) saturate(0.6); }
   .scene.some :global(img.on) { filter: none; transform: translateY(-1.2%) scale(1.02); }
@@ -92,7 +92,7 @@ const zones = [[4, 37.5, 33], [42, 23.5, 18], [66, 27, 2]];
 
   @media (max-width: 820px) {
     .hero { height: auto; min-height: 0; max-height: none; display: grid; grid-template-columns: minmax(0, 1fr); background: radial-gradient(circle at 50% 38%, #4a404d, var(--aubergine) 62%); }
-    .scene { position: relative; right: auto; bottom: auto; height: auto; width: min(112vw, 640px); margin: 66px 0 0 -6vw; }
+    .scene { position: relative; right: auto; bottom: auto; height: auto; width: min(112vw, 700px); margin: 66px 0 0 max(-6vw, 50vw - 350px); -webkit-mask: linear-gradient(90deg, transparent, #000 5% 95%, transparent), linear-gradient(#000 94%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 5% 95%, transparent), linear-gradient(#000 94%, transparent); mask-composite: intersect; }
     .mesh .scene, .touch { position: absolute; top: 0; left: 0; }
     .says { position: relative; left: 0; width: auto; padding: 4px var(--m) 32px; align-content: start; }
     .says > * { align-self: start; }
@@ -100,7 +100,8 @@ const zones = [[4, 37.5, 33], [42, 23.5, 18], [66, 27, 2]];
     h1 { font-size: clamp(42px, 12.4vw, 72px); }
     .says .name { font-size: clamp(64px, 19vw, 110px); }
     .view { top: 92px; bottom: auto; }
-    .view p { display: none; }
+    .view { align-items: start; gap: 14px; }
+    .view p { max-width: 5.4em; padding-top: 11px; font-size: 16px; line-height: 1.25; }
     .view :global(.switch) { display: grid; }
     .view :global(.switch button) { min-height: 46px; padding: 0 13px; font-size: 16px; }
   }
